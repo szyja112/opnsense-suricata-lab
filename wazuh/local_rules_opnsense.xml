@@ -1,0 +1,20 @@
+<!--
+  OPNsense: blocked traffic from the attacker zone.
+  Child of the built-in rule 87701 ("pfSense firewall drop event"),
+  which already decodes OPNsense filterlog with the built-in "pf" decoder.
+  Replace <ATTACK_NET_CIDR> with your attacker subnet, e.g. 192.0.2.0/24.
+  Add this group to /var/ossec/etc/rules/local_rules.xml on the manager
+  and restart wazuh-manager.
+-->
+<group name="opnsense,firewall,">
+  <rule id="100300" level="6">
+    <if_sid>87701</if_sid>
+    <srcip><ATTACK_NET_CIDR></srcip>
+    <!-- Polish: "blocked traffic from the ATTACK zone" -->
+    <description>OPNsense: zablokowany ruch z segmentu ATTACK: $(srcip) -> $(dstip):$(dstport)</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+    <group>firewall_block,attack_segment,</group>
+  </rule>
+</group>
